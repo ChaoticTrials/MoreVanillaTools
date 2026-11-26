@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "tag": "c:storage_blocks/lapis"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "#c:storage_blocks/lapis",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "mm",
@@ -15,7 +11,6 @@
     "s "
   ],
   "result": {
-    "count": 1,
     "id": "morevanillatools:lapis_axe"
   }
 }

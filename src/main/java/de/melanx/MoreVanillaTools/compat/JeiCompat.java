@@ -8,7 +8,7 @@ import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
 import javax.annotation.Nonnull;
@@ -17,11 +17,11 @@ import java.util.List;
 @JeiPlugin
 public class JeiCompat implements IModPlugin {
 
-    public static final ResourceLocation PLUGIN_UID = ResourceLocation.fromNamespaceAndPath("morevanillatools", "jei");
+    public static final Identifier PLUGIN_UID = Identifier.fromNamespaceAndPath("morevanillatools", "jei");
 
     @Nonnull
     @Override
-    public ResourceLocation getPluginUid() {
+    public Identifier getPluginUid() {
         return PLUGIN_UID;
     }
 

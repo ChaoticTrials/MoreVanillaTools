@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "item": "minecraft:glowstone"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "minecraft:glowstone",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "mmm",
@@ -15,7 +11,6 @@
     " s "
   ],
   "result": {
-    "count": 1,
     "id": "morevanillatools:glowstone_pickaxe"
   }
 }

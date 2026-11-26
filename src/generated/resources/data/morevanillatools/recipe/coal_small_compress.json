@@ -2,16 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "a": {
-      "item": "minecraft:coal"
-    }
+    "a": "minecraft:coal"
   },
   "pattern": [
     "aa",
     "aa"
   ],
   "result": {
-    "count": 1,
     "id": "morevanillatools:coal_briquette"
   }
 }

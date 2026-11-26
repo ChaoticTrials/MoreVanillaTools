@@ -18,9 +18,6 @@ public class ModConfig {
         public static ConfigurableMaterial coal = new ConfigurableMaterial(3.9f, 2.0f, BlockTags.INCORRECT_FOR_WOODEN_TOOL, 145, 17);
 
         @Config
-        public static ConfigurableMaterial copper = new ConfigurableMaterial(1.9f, 1.0f, BlockTags.INCORRECT_FOR_STONE_TOOL, 98, 10);
-
-        @Config
         public static ConfigurableMaterial emerald = new ConfigurableMaterial(8.2f, 7.0f, BlockTags.INCORRECT_FOR_IRON_TOOL, 1171, 35);
 
         @Config

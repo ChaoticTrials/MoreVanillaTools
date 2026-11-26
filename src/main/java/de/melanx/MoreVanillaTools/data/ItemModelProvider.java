@@ -1,7 +1,8 @@
 package de.melanx.MoreVanillaTools.data;
 
 import de.melanx.MoreVanillaTools.util.ModItems;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.world.item.Item;
 import org.moddingx.libx.datagen.DatagenContext;
 import org.moddingx.libx.datagen.provider.model.ItemModelProviderBase;
@@ -18,11 +19,11 @@ public class ItemModelProvider extends ItemModelProviderBase {
     }
 
     @Override
-    protected void defaultItem(ResourceLocation id, Item item) {
+    protected void defaultItem(Item item, ItemModelGenerators itemModels) {
         if (item == ModItems.obsidianShard) {
-            super.defaultItem(id, item);
+            super.defaultItem(item, itemModels);
         } else {
-            this.withExistingParent(id.getPath(), HANDHELD).texture("layer0", ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "item/" + id.getPath()));
+            itemModels.generateFlatItem(item, ModelTemplates.FLAT_HANDHELD_ITEM);
         }
     }
 }

@@ -2,7 +2,7 @@ package de.melanx.MoreVanillaTools.config.mapper;
 
 import com.google.gson.JsonPrimitive;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import org.moddingx.libx.annotation.config.RegisterMapper;
@@ -24,12 +24,12 @@ public class TagKeyMapper implements ValueMapper<TagKey<Block>, JsonPrimitive> {
 
         @Override
         public boolean canInputChar(char chr) {
-            return ResourceLocation.isAllowedInResourceLocation(chr);
+            return Identifier.isAllowedInIdentifier(chr);
         }
 
         @Override
         public boolean isValid(String str) {
-            return ResourceLocation.tryParse(str) != null;
+            return Identifier.tryParse(str) != null;
         }
 
         @Override
@@ -70,10 +70,10 @@ public class TagKeyMapper implements ValueMapper<TagKey<Block>, JsonPrimitive> {
     }
 
     private static TagKey<Block> getTagKey(String str) {
-        return TagKeyMapper.getTagKey(ResourceLocation.tryParse(str));
+        return TagKeyMapper.getTagKey(Identifier.tryParse(str));
     }
 
-    private static TagKey<Block> getTagKey(ResourceLocation location) {
+    private static TagKey<Block> getTagKey(Identifier location) {
         return TagKey.create(Registries.BLOCK, location);
     }
 }

@@ -1,10 +1,9 @@
 {
   "values": [
-    "morevanillatools:redstone_axe",
-    "morevanillatools:redstone_hoe",
-    "morevanillatools:redstone_knife",
-    "morevanillatools:redstone_pickaxe",
+    "morevanillatools:redstone_sword",
     "morevanillatools:redstone_shovel",
-    "morevanillatools:redstone_sword"
+    "morevanillatools:redstone_pickaxe",
+    "morevanillatools:redstone_axe",
+    "morevanillatools:redstone_hoe"
   ]
 }

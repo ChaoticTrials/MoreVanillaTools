@@ -1,10 +1,9 @@
 {
   "values": [
-    "morevanillatools:obsidian_axe",
-    "morevanillatools:obsidian_hoe",
-    "morevanillatools:obsidian_knife",
-    "morevanillatools:obsidian_pickaxe",
+    "morevanillatools:obsidian_sword",
     "morevanillatools:obsidian_shovel",
-    "morevanillatools:obsidian_sword"
+    "morevanillatools:obsidian_pickaxe",
+    "morevanillatools:obsidian_axe",
+    "morevanillatools:obsidian_hoe"
   ]
 }

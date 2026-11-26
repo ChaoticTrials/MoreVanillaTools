@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "m": {
-      "item": "morevanillatools:coal_briquette"
-    },
-    "s": {
-      "tag": "c:rods/wooden"
-    }
+    "m": "morevanillatools:coal_briquette",
+    "s": "#c:rods/wooden"
   },
   "pattern": [
     "mmm",
@@ -15,7 +11,6 @@
     " s "
   ],
   "result": {
-    "count": 1,
     "id": "morevanillatools:coal_pickaxe"
   }
 }

@@ -10,6 +10,8 @@ displayName="${mod.name}"
 displayURL="${mod.source_url}"
 updateJSONURL="https://assets.melanx.de/updates/morevanillatools.json"
 authors="MelanX"
+bannerFile="${mod.modid}_banner.png"
+iconFile="${mod.modid}_icon.png"
 description='''
 A mod which adds more tools in the vanilla way.
 '''
@@ -31,20 +33,20 @@ A mod which adds more tools in the vanilla way.
 [[dependencies.${mod.modid}]]
     modId="libx"
     type="required"
-    versionRange="[1.21.1-6.0.0,)"
+    versionRange="[26.1.2-7.0.0,)"
     ordering="AFTER"
     side="BOTH"
 
 [[dependencies.${mod.modid}]]
     modId="morevanillalib"
     type="optional"
-    versionRange="[21.1.2,)"
+    versionRange="[26.1.0,)"
     ordering="AFTER"
     side="BOTH"
 
 [[dependencies.${ mod.modid }]]
-modId = "farmersdelight"
-type = "optional"
-versionRange = "[1.3.4,)"
-ordering = "AFTER"
-side = "BOTH"
+    modId = "farmersdelight"
+    type = "optional"
+    versionRange = "[1.3.4,)"
+    ordering = "AFTER"
+    side = "BOTH"

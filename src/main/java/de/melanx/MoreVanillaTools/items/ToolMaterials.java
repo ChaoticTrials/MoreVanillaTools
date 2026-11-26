@@ -2,89 +2,30 @@ package de.melanx.MoreVanillaTools.items;
 
 import de.melanx.MoreVanillaTools.config.ConfigurableMaterial;
 import de.melanx.MoreVanillaTools.config.ModConfig;
+import de.melanx.MoreVanillaTools.data.MoreTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.Tier;
-import net.minecraft.world.item.component.Tool;
-import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
 import net.neoforged.neoforge.common.Tags;
-import org.moddingx.libx.util.lazy.LazyValue;
 
-import javax.annotation.Nonnull;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.function.Supplier;
+public class ToolMaterials {
 
-public enum ToolMaterials implements Tier {
-    BONE(ModConfig.ToolValues.bone, () -> Ingredient.of(Tags.Items.BONES)),
-    COAL(ModConfig.ToolValues.coal, () -> Ingredient.of(Items.COAL)),
-    COPPER(ModConfig.ToolValues.copper, () -> Ingredient.of(Tags.Items.INGOTS_COPPER)),
-    EMERALD(ModConfig.ToolValues.emerald, () -> Ingredient.of(Tags.Items.GEMS_EMERALD)),
-    ENDER(ModConfig.ToolValues.ender, () -> Ingredient.of(Tags.Items.ENDER_PEARLS)),
-    FIERY(ModConfig.ToolValues.fiery, () -> Ingredient.of(Items.MAGMA_BLOCK)),
-    GLOWSTONE(ModConfig.ToolValues.glowstone, () -> Ingredient.of(Tags.Items.DUSTS_GLOWSTONE)),
-    LAPIS(ModConfig.ToolValues.lapis, () -> Ingredient.of(Tags.Items.GEMS_LAPIS)),
-    NETHER(ModConfig.ToolValues.nether, () -> Ingredient.of(Items.NETHER_BRICKS)),
-    OBSIDIAN(ModConfig.ToolValues.obsidian, () -> Ingredient.of(Tags.Items.OBSIDIANS_NORMAL)),
-    PAPER(ModConfig.ToolValues.paper, () -> Ingredient.of(Items.PAPER)),
-    PRISMARINE(ModConfig.ToolValues.prismarine, () -> Ingredient.of(Tags.Items.GEMS_PRISMARINE)),
-    QUARTZ(ModConfig.ToolValues.quartz, () -> Ingredient.of(Tags.Items.GEMS_QUARTZ)),
-    REDSTONE(ModConfig.ToolValues.redstone, () -> Ingredient.of(Tags.Items.DUSTS_REDSTONE)),
-    SLIME(ModConfig.ToolValues.slime, () -> Ingredient.of(Tags.Items.SLIME_BALLS));
+    public static final ToolMaterial BONE = ToolMaterials.createToolMaterial(ModConfig.ToolValues.bone, Tags.Items.BONES);
+    public static final ToolMaterial COAL = ToolMaterials.createToolMaterial(ModConfig.ToolValues.coal, MoreTags.COAL_REPAIR_INGREDIENT);
+    public static final ToolMaterial EMERALD = ToolMaterials.createToolMaterial(ModConfig.ToolValues.emerald, Tags.Items.GEMS_EMERALD);
+    public static final ToolMaterial ENDER = ToolMaterials.createToolMaterial(ModConfig.ToolValues.ender, Tags.Items.ENDER_PEARLS);
+    public static final ToolMaterial FIERY = ToolMaterials.createToolMaterial(ModConfig.ToolValues.fiery, MoreTags.MAGMA_REPAIR_INGREDIENT);
+    public static final ToolMaterial GLOWSTONE = ToolMaterials.createToolMaterial(ModConfig.ToolValues.glowstone, Tags.Items.DUSTS_GLOWSTONE);
+    public static final ToolMaterial LAPIS = ToolMaterials.createToolMaterial(ModConfig.ToolValues.lapis, Tags.Items.GEMS_LAPIS);
+    public static final ToolMaterial NETHER = ToolMaterials.createToolMaterial(ModConfig.ToolValues.nether, MoreTags.NETHER_REPAIR_INGREDIENT);
+    public static final ToolMaterial OBSIDIAN = ToolMaterials.createToolMaterial(ModConfig.ToolValues.obsidian, Tags.Items.OBSIDIANS_NORMAL);
+    public static final ToolMaterial PAPER = ToolMaterials.createToolMaterial(ModConfig.ToolValues.paper, MoreTags.PAPER_REPAIR_INGREDIENT);
+    public static final ToolMaterial PRISMARINE = ToolMaterials.createToolMaterial(ModConfig.ToolValues.prismarine, Tags.Items.GEMS_PRISMARINE);
+    public static final ToolMaterial QUARTZ = ToolMaterials.createToolMaterial(ModConfig.ToolValues.quartz, Tags.Items.GEMS_QUARTZ);
+    public static final ToolMaterial REDSTONE = ToolMaterials.createToolMaterial(ModConfig.ToolValues.redstone, Tags.Items.DUSTS_REDSTONE);
+    public static final ToolMaterial SLIME = ToolMaterials.createToolMaterial(ModConfig.ToolValues.slime, Tags.Items.SLIME_BALLS);
 
-    private final ConfigurableMaterial material;
-    private final LazyValue<Ingredient> repairIngredient;
-
-    ToolMaterials(ConfigurableMaterial material, Supplier<Ingredient> repairIngredient) {
-        this.material = material;
-        this.repairIngredient = new LazyValue<>(repairIngredient);
-    }
-
-    @Override
-    public int getUses() {
-        return this.material.durability();
-    }
-
-    @Override
-    public float getSpeed() {
-        return this.material.speed();
-    }
-
-    @Override
-    public float getAttackDamageBonus() {
-        return this.material.attackDamageBonus();
-    }
-
-    @Nonnull
-    @Override
-    public TagKey<Block> getIncorrectBlocksForDrops() {
-        return this.material.incorrectBlockForDrops();
-    }
-
-    @Override
-    public int getEnchantmentValue() {
-        return this.material.enchantmentValue();
-    }
-
-    @Nonnull
-    @Override
-    public Ingredient getRepairIngredient() {
-        return this.repairIngredient.get();
-    }
-
-    @Nonnull
-    @Override
-    public Tool createToolProperties(@Nonnull TagKey<Block> block) {
-        List<Tool.Rule> rules = new ArrayList<>();
-
-        if (this == OBSIDIAN) {
-            rules.add(Tool.Rule.minesAndDrops(Tags.Blocks.OBSIDIANS, 15));
-        }
-
-        rules.add(Tool.Rule.deniesDrops(this.getIncorrectBlocksForDrops()));
-        rules.add(Tool.Rule.minesAndDrops(block, this.getSpeed()));
-
-        return new Tool(rules, 1.0F, 1);
+    private static ToolMaterial createToolMaterial(ConfigurableMaterial material, TagKey<Item> repairItems) {
+        return new ToolMaterial(material.incorrectBlockForDrops(), material.durability(), material.speed(), material.attackDamageBonus(), material.enchantmentValue(), repairItems);
     }
 }

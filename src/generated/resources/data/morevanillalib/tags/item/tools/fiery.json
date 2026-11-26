@@ -1,10 +1,9 @@
 {
   "values": [
-    "morevanillatools:fiery_axe",
-    "morevanillatools:fiery_hoe",
-    "morevanillatools:fiery_knife",
-    "morevanillatools:fiery_pickaxe",
+    "morevanillatools:fiery_sword",
     "morevanillatools:fiery_shovel",
-    "morevanillatools:fiery_sword"
+    "morevanillatools:fiery_pickaxe",
+    "morevanillatools:fiery_axe",
+    "morevanillatools:fiery_hoe"
   ]
 }
